@@ -12,6 +12,11 @@
   const film = byId('film');
   const problem = byId('problem');
   const progress = byId('progress');
+  const scene = byId('scene');
+  if (!scene.complete && scene.decode) {
+    scene.classList.add('pending');
+    scene.decode().finally(() => scene.classList.remove('pending')).catch(() => {});
+  }
   const touch = matchMedia('(pointer:coarse)').matches;
   const normalCorners = byId('corners').getAttribute('d');
   const build = 'Build/Browser';
@@ -115,7 +120,7 @@
     if (body.dataset.state !== 'home') return;
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe || typeof WebAssembly === 'undefined') {
-      fail('Нужны WebGL 2 и WebAssembly. Включите аппаратное ускорение в браузере и перезагрузите страницу.');
+      fail('Нужны WebGL 2 и WebAssembly. Включите аппаратное ускорение в браузере или скачайте версию для Windows.');
       return;
     }
     probe.getExtension('WEBGL_lose_context')?.loseContext();

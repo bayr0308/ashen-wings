@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#09131e">
-  <meta name="description" content="Оседлайте дракона и пролетите над морем сквозь огненные ворота. Три трассы, свободный полёт и кинополёт. Игра для браузера.">
+  <link rel="canonical" href="https://bayr0308.github.io/ashen-wings/">
+  <meta name="description" content="Оседлайте дракона и пролетите над морем сквозь огненные ворота. Три трассы, свободный полёт и кинополёт. Игра для браузера и Windows.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://bayr0308.github.io/ashen-wings/">
   <meta property="og:title" content="Пепел и ветер · Ashen Wings">
-  <meta property="og:description" content="Полетайте на драконе над холодными водами и замками пролива. Играйте прямо в браузере.">
+  <meta property="og:description" content="Полетайте на драконе над холодными водами и замками пролива. Играть в браузере или скачать для Windows.">
   <meta property="og:image" content="https://bayr0308.github.io/ashen-wings/art/flight.jpg">
   <meta property="og:image:alt" content="Селадон стремительно летит через ворота над проливом">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +24,7 @@
 <body data-state="home">
   <canvas id="flight" tabindex="-1" aria-label="Игра «Пепел и ветер»" hidden></canvas>
   <main id="lobby">
-    <img id="scene" src="art/seladon.jpg" alt="" fetchpriority="high">
+    <img id="scene" src="art/seladon.jpg" alt="" fetchpriority="high" decoding="async">
     <div id="light" aria-hidden="true"></div>
     <div id="sparks" aria-hidden="true"></div>
     <header>
@@ -66,7 +67,10 @@
           <div class="track"><div id="bar"></div></div>
         </div>
       </div>
-      <span class="download" style="pointer-events:none">Первая загрузка · 69 МБ</span>
+      <a class="download" title="Windows x64 · ZIP · 125 МБ" href="https://github.com/bayr0308/ashen-wings/releases/latest/download/AshenWings-Windows.zip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        Скачать для Windows
+      </a>
       <noscript>Для запуска игры включите JavaScript.</noscript>
     </section>
     <footer>
@@ -102,6 +106,7 @@
         <div><dt>Esc / ⌫</dt><dd>Пауза / назад</dd></div>
       </dl>
     </div>
+    <p class="tip">При торможении с Ctrl управляйте стрелками. Сочетание Ctrl+W может закрыть вкладку.</p>
     <p class="tip">У самых ворот нажмите пробел. Дракон ускорится без потери выносливости.</p>
     <p class="touch-tip">На сенсорном экране поверните устройство горизонтально. Слева появится джойстик, справа — кнопки полёта и огня.</p>
   </dialog>
@@ -114,7 +119,7 @@
     <h2 id="reason">Игра не запустилась</h2>
     <p id="because"></p>
     <button id="again">Попробовать ещё раз</button>
-    <a class="download" href="https://github.com/bayr0308/ashen-wings" target="_blank" rel="noopener">Открыть страничку на GitHub</a>
+    <a class="download" title="Windows x64 · ZIP · 125 МБ" href="https://github.com/bayr0308/ashen-wings/releases/latest/download/AshenWings-Windows.zip">Скачать для Windows</a>
   </dialog>
   <div id="turn" role="status">
     <svg viewBox="0 0 70 70" aria-hidden="true"><rect x="20" y="10" width="30" height="52" rx="4" transform="rotate(58 35 35)"/><path d="M4 29A30 30 0 0 1 40 4m-6-3 6 3-5 5M66 41a30 30 0 0 1-36 25m6 3-6-3 5-5"/></svg>
