@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09131e">
+  <meta name="description" content="Оседлайте дракона и пролетите над морем сквозь огненные ворота. Три трассы, свободный полёт и кинополёт. Игра для браузера.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://bayr0308.github.io/ashen-wings/">
+  <meta property="og:title" content="Пепел и ветер · Ashen Wings">
+  <meta property="og:description" content="Полетайте на драконе над холодными водами и замками пролива. Играйте прямо в браузере.">
+  <meta property="og:image" content="https://bayr0308.github.io/ashen-wings/art/flight.jpg">
+  <meta property="og:image:alt" content="Селадон стремительно летит через ворота над проливом">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Пепел и ветер · Полёт на драконе</title>
+  <link rel="icon" type="image/png" href="art/SplitSun.png">
+  <link rel="preload" href="art/Forum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="art/Alegreya.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="sky.css">
+  <script defer src="sky.js"></script>
+</head>
+<body data-state="home">
+  <canvas id="flight" tabindex="-1" aria-label="Игра «Пепел и ветер»" hidden></canvas>
+  <main id="lobby">
+    <img id="scene" src="art/seladon.jpg" alt="" fetchpriority="high">
+    <div id="light" aria-hidden="true"></div>
+    <div id="sparks" aria-hidden="true"></div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 202 102" aria-hidden="true" fill="none" stroke="currentColor">
+          <defs>
+            <g id="wing">
+              <path d="M105 54 115 34 145 37 171 22 200 17 185 42 162 47 153 55 132 61 124 73" stroke-width="2.6"/>
+              <path d="M112 48 138 38 181 36ZM112 52 151 47 136 59ZM111 56 128 63 123 75Z" fill="currentColor" />
+              <path d="M115 34 111 16 102 31" stroke-width="2.5"/>
+            </g>
+          </defs>
+          <path d="M56 34A48 48 0 0 1 146 34" stroke-width="2.5"/>
+          <path d="M66 29A42 42 0 0 1 136 29" stroke-width="1.5" opacity=".8"/>
+          <use href="#wing"/><use href="#wing" transform="translate(202 0) scale(-1 1)"/>
+          <path d="M101 15 114 58 101 100 88 58Z" stroke-width="2.6"/>
+          <path d="M101 29 108 53 101 77 94 53Z" fill="currentColor"/>
+        </svg>
+        <span lang="en">Ashen Wings</span>
+      </div>
+      <nav aria-label="Меню">
+        <button id="guide" aria-label="Управление" title="Управление" aria-haspopup="dialog">
+          <svg viewBox="0 0 26 20" aria-hidden="true"><rect x="1" y="2" width="24" height="16" rx="2"/><path d="M5 6h1m3 0h1m3 0h1m3 0h1m3 0h.1M5 10h1m3 0h1m3 0h1m3 0h1m3 0h.1M8 14h10"/></svg>
+          <span>Управление</span>
+        </button>
+        <button id="screen" aria-label="На весь экран" title="На весь экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </nav>
+    </header>
+    <section class="title">
+      <h1>Пепел <span>и ветер</span></h1>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <div class="launch">
+        <button id="play" title="Играть в браузере · первая загрузка до 69 МБ">
+          <span><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1 15 9 2 17Z"/></svg>Играть</span>
+        </button>
+        <div id="progress" role="status" aria-live="polite" hidden>
+          <div class="status"><span id="phase">Загрузка игры</span><output id="value">0%</output></div>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+      </div>
+      <span class="download" style="pointer-events:none">Первая загрузка · 69 МБ</span>
+      <noscript>Для запуска игры включите JavaScript.</noscript>
+    </section>
+    <footer>
+      <div class="links"><a href="https://github.com/bayr0308/ashen-wings" target="_blank" rel="noopener">GitHub</a><i aria-hidden="true"></i><a href="Licenses/CREDITS.txt" target="_blank" rel="noopener">Авторы</a></div>
+      <button id="preview" aria-haspopup="dialog">
+        <span class="reel"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1 15 9 2 17Z"/></svg></span>
+        <span>Смотреть полёт <small>00:24</small></span>
+      </button>
+    </footer>
+  </main>
+
+  <dialog id="manual" aria-labelledby="manual-title" class="window">
+    <button class="close" aria-label="Закрыть"></button>
+    <h2 id="manual-title">Управление</h2>
+    <p>Выберите дракона стрелками ← и →. Для первого полёта откройте «Гонка на время» и выберите «Ущелье зари».</p>
+    <div class="commands">
+      <dl>
+        <div><dt>W / S</dt><dd>Пике / набор высоты</dd></div>
+        <div><dt>A / D</dt><dd>Повороты</dd></div>
+        <div><dt>Shift / Ctrl</dt><dd>Разгон / торможение</dd></div>
+        <div><dt>Пробел</dt><dd>Взмах крыльев</dd></div>
+        <div><dt>Q / E</dt><dd>Бочка</dd></div>
+        <div><dt>F / ЛКМ</dt><dd>Пламя</dd></div>
+        <div><dt>G</dt><dd>Рёв</dd></div>
+      </dl>
+      <dl>
+        <div><dt>C / Z</dt><dd>Камера / приближение</dd></div>
+        <div><dt>ПКМ</dt><dd>Осмотреться</dd></div>
+        <div><dt>Tab</dt><dd>Управление мышью</dd></div>
+        <div><dt>R</dt><dd>Вернуться на маршрут</dd></div>
+        <div><dt>H / M</dt><dd>Приборы / музыка</dd></div>
+        <div><dt>P / X</dt><dd>Фоторежим / снимок</dd></div>
+        <div><dt>Esc / ⌫</dt><dd>Пауза / назад</dd></div>
+      </dl>
+    </div>
+    <p class="tip">У самых ворот нажмите пробел. Дракон ускорится без потери выносливости.</p>
+    <p class="touch-tip">На сенсорном экране поверните устройство горизонтально. Слева появится джойстик, справа — кнопки полёта и огня.</p>
+  </dialog>
+  <dialog id="trailer" aria-label="Кадры игрового процесса">
+    <button class="close" aria-label="Закрыть"></button>
+    <video id="film" controls playsinline preload="none" aria-label="Полёт трёх драконов над проливом со звуками ветра и музыкой"></video>
+  </dialog>
+  <dialog id="problem" class="window" aria-labelledby="reason">
+    <button class="close" aria-label="Закрыть"></button>
+    <h2 id="reason">Игра не запустилась</h2>
+    <p id="because"></p>
+    <button id="again">Попробовать ещё раз</button>
+    <a class="download" href="https://github.com/bayr0308/ashen-wings" target="_blank" rel="noopener">Открыть страничку на GitHub</a>
+  </dialog>
+  <div id="turn" role="status">
+    <svg viewBox="0 0 70 70" aria-hidden="true"><rect x="20" y="10" width="30" height="52" rx="4" transform="rotate(58 35 35)"/><path d="M4 29A30 30 0 0 1 40 4m-6-3 6 3-5 5M66 41a30 30 0 0 1-36 25m6 3-6-3 5-5"/></svg>
+    <span>Поверните экран горизонтально</span>
+    <button id="return">На главную</button>
+  </div>
+</body>
+</html>
