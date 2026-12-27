@@ -1,0 +1,31 @@
+ПЕПЕЛ И ВЕТЕР   /   ASHEN WINGS
+
+Игра создана в Unity 6000.7.1f1 с Universal Render Pipeline 17.7.0.
+Мир, персонажи, игровые трассы, эмблема и модели придуманы для этой игры.
+Модели и исходные полётные циклы сделаны в Blender 5.3.0. В игре позы и движения зависят
+от скорости, набора высоты, поворота, взмаха и близости к воде.
+
+Звук
+Для игры сгенерированы оригинальные музыка и звуковые эффекты средствами OpenAI Sound.
+Ветер, море, рёв, дыхание, взмахи, перелёт через ворота и ускорение сводятся в реальном времени.
+
+Окружение
+Панорамы неба и карты материалов взяты из библиотеки Poly Haven по CC0.
+https://polyhaven.com/license
+https://polyhaven.com/a/kloppenheim_06_puresky
+https://polyhaven.com/a/evening_road_01_puresky
+https://polyhaven.com/a/aerial_rocks_02
+https://polyhaven.com/a/seaside_rock
+https://polyhaven.com/a/castle_wall_slates
+
+Шрифты
+Forum — Denis Masharov
+https://github.com/google/fonts/tree/main/ofl/forum
+Alegreya Sans Medium — The Alegreya Sans Project Authors
+https://github.com/google/fonts/tree/main/ofl/alegreyasans
+Liberation Sans поставляется с ресурсами TextMesh Pro.
+Тексты SIL Open Font License приложены в этой папке.
+
+Движок и пакеты
+Unity, Universal Render Pipeline, Input System и uGUI используются в составе проекта.
+Условия лицензий сторонних ресурсов относятся к соответствующим компонентам.
